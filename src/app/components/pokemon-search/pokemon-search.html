@@ -1,0 +1,33 @@
+<div class="container">
+    <h1>Pokémon Search</h1>
+
+    <!-- Input box to enter Pokémon name -->
+    <div class="search-box">
+        <input type="text" placeholder="Enter Pokémon name (e.g., pikachu)" [(ngModel)]="pokemonName"
+            (keyup.enter)="searchPokemon()" />
+        <button (click)="searchPokemon()">Search</button>
+    </div>
+
+    <!-- Show loading message -->
+    <div *ngIf="isLoading" class="loading">Loading...</div>
+
+    <!-- Show Pokémon details if found -->
+    <div *ngIf="pokemon" class="card">
+        <h2>{{ pokemon.name | titlecase }}</h2>
+        <img [src]="pokemon.sprites.front_default" alt="{{ pokemon.name }}" width="120" />
+        <p><strong>Height:</strong> {{ pokemon.height }}</p>
+        <p><strong>Weight:</strong> {{ pokemon.weight }}</p>
+
+        <div class="types">
+            <p><strong>Type:</strong></p>
+            <ul>
+                <li *ngFor="let type of pokemon.types">
+                    {{ type.type.name | titlecase }}
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Show error message -->
+    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+</div>
