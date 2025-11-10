@@ -4,7 +4,7 @@
     <!-- Input box to enter Pokémon name -->
     <div class="search-box">
         <input type="text" placeholder="Enter Pokémon name (e.g., pikachu)" [(ngModel)]="pokemonName"
-            (keyup.enter)="searchPokemon()" />
+            (input)="onSearchInput($event)" (keyup.enter)="searchPokemon()" />
         <button (click)="searchPokemon()">Search</button>
     </div>
 
